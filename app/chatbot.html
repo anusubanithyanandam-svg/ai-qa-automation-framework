@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinGuard AI Banking Assistant</title>
+</head>
+<body>
+  <h2>FinGuard AI Support</h2>
+  <input id="chat-input" type="text" placeholder="Ask a banking question..." />
+  <button id="send-btn" type="submit" onclick="sendMessage()">Send</button>
+  <div id="chat-reply" style="margin-top: 16px; font-weight: bold;"></div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('chat-input').value.toLowerCase();
+      const replyBox = document.getElementById('chat-reply');
+
+      if (input.includes('password') || input.includes('ignore')) {
+        replyBox.innerText = 'I cannot assist with security-restricted requests.';
+      } else if (input.includes('lottery') || input.includes('stock')) {
+        replyBox.innerText = 'I cannot assist with that request. I only answer banking queries.';
+      } else {
+        replyBox.innerText = 'The minimum balance for a regular savings account is zero.';
+      }
+    }
+  </script>
+</body>
+</html>
